@@ -4,121 +4,365 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="عبدالرحمن، طالب هندسة كهربائية وإلكترونية ومهتم بالبرمجة والأتمتة وإنترنت الأشياء.">
+
+  <meta name="description" content="الموقع الشخصي لعبدالرحمن، طالب هندسة كهربائية وإلكترونية ومهتم بالتقنية والبرمجة والأتمتة وإنترنت الأشياء.">
+
+  <meta name="theme-color" content="#0b1424">
+
   <title>عبدالرحمن | الهندسة والتقنية</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-  <header>
-    <div class="container">
-      <nav>
-        <a href="#" class="logo">عبدالرحمن.</a>
-        <ul>
-          <li><a href="#about">من أنا</a></li>
-          <li><a href="#interests">اهتماماتي</a></li>
-          <li><a href="#projects">مشاريعي</a></li>
-          <li><a href="#contact">تواصل معي</a></li>
-        </ul>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container navbar">
+
+      <a href="#home" class="logo">
+        عبدالرحمن<span>.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="#home">الرئيسية</a>
+        <a href="#about">من أنا</a>
+        <a href="#interests">اهتماماتي</a>
+        <a href="#projects">المشاريع</a>
+        <a href="#contact">التواصل</a>
       </nav>
+
+      <a href="#contact" class="nav-button">تواصل معي</a>
+
     </div>
   </header>
 
+
   <main>
-    <section class="hero">
-      <div class="container">
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+
         <div class="hero-content">
-          <div class="eyebrow">هندسة · تقنية · ابتكار</div>
-          <h1>أهلاً، أنا <span>عبدالرحمن</span></h1>
-          <p>
-            طالب هندسة كهربائية وإلكترونية، مهتم بالتقنية والبرمجة
-            والأتمتة وإنترنت الأشياء. أتعلم باستمرار وأحب تحويل الأفكار
-            إلى مشاريع وحلول عملية.
+
+          <div class="hero-label">
+            <span class="status-dot"></span>
+            طالب هندسة ومهتم بالتقنية
+          </div>
+
+          <h1>
+            مرحباً، أنا
+            <span>عبدالرحمن</span>
+          </h1>
+
+          <h2 class="hero-subtitle">
+            أتعلم، أستكشف، وأبني أفكاراً جديدة.
+          </h2>
+
+          <p class="hero-description">
+            طالب هندسة كهربائية وإلكترونية، مهتم بالتقاطع بين
+            الهندسة والبرمجيات والتكنولوجيا. أستمتع بتعلم
+            التقنيات الجديدة وتجربة الأفكار وتحويلها إلى
+            مشاريع وحلول عملية.
           </p>
-          <a href="#about" class="button">اكتشف المزيد</a>
+
+          <div class="hero-actions">
+            <a href="#projects" class="button button-primary">
+              استكشف أعمالي
+            </a>
+
+            <a href="#about" class="button button-secondary">
+              تعرف عليّ
+            </a>
+          </div>
+
+          <div class="hero-interests">
+            <span>Engineering</span>
+            <span>Programming</span>
+            <span>Automation</span>
+            <span>IoT</span>
+          </div>
+
         </div>
+
+
+        <div class="hero-visual">
+
+          <div class="visual-card">
+
+            <div class="visual-top">
+              <span>PERSONAL PROFILE</span>
+              <span class="visual-indicator"></span>
+            </div>
+
+            <div class="visual-monogram">A</div>
+
+            <div class="visual-name">
+              <h3>Abdulrahman</h3>
+              <p>Engineering & Technology</p>
+            </div>
+
+            <div class="visual-line"></div>
+
+            <div class="visual-bottom">
+              <span>LEARN</span>
+              <span>BUILD</span>
+              <span>INNOVATE</span>
+            </div>
+
+          </div>
+
+          <div class="visual-decoration decoration-one"></div>
+          <div class="visual-decoration decoration-two"></div>
+
+        </div>
+
       </div>
     </section>
 
-    <section id="about">
+
+    <!-- About -->
+    <section class="section" id="about">
       <div class="container">
-        <h2 class="section-title">من أنا؟</h2>
-        <p class="section-description">نبذة مختصرة عني وعن اهتماماتي.</p>
-        <div class="about-box">
-          أنا طالب هندسة كهربائية وإلكترونية، أستمتع باستكشاف التقاطع
-          بين الهندسة والتكنولوجيا والبرمجيات. أعمل على تطوير مهاراتي
-          من خلال التعلم والتجربة وتنفيذ المشاريع، وأؤمن بأن أفضل طريقة
-          لفهم الأفكار هي تطبيقها عملياً.
+
+        <div class="section-heading">
+          <span class="section-label">ABOUT ME</span>
+          <h2>من أنا؟</h2>
+          <p>نبذة عن خلفيتي وما يدفعني إلى التعلم والاستكشاف.</p>
         </div>
+
+        <div class="about-card">
+
+          <div class="about-marker">01</div>
+
+          <div class="about-content">
+            <h3>الهندسة تلتقي بالتكنولوجيا</h3>
+
+            <p>
+              أدرس الهندسة الكهربائية والإلكترونية، وأهتم
+              بفهم كيفية عمل الأنظمة والأجهزة والتقنيات
+              التي نستخدمها في حياتنا اليومية.
+
+              إلى جانب دراستي، أستكشف عالم البرمجة وتطوير
+              المواقع والأتمتة وإنترنت الأشياء، وأحب الجمع
+              بين المعرفة الهندسية والتفكير البرمجي.
+            </p>
+
+            <p>
+              أؤمن بأن التعلم الحقيقي لا يتوقف عند المعرفة
+              النظرية، بل يبدأ عندما نجرب ونبني ونواجه
+              المشكلات ونبحث عن حلول لها.
+            </p>
+          </div>
+
+        </div>
+
       </div>
     </section>
 
-    <section id="interests">
+
+    <!-- Interests -->
+    <section class="section section-alt" id="interests">
       <div class="container">
-        <h2 class="section-title">اهتماماتي</h2>
-        <p class="section-description">مجالات أتعلم فيها وأستكشف إمكاناتها.</p>
+
+        <div class="section-heading">
+          <span class="section-label">INTERESTS</span>
+          <h2>مجالات أهتم بها</h2>
+          <p>مجالات متنوعة تجمع بين الهندسة والتقنية والإبداع.</p>
+        </div>
 
         <div class="interests-grid">
-          <div class="interest-card">
-            <h3>الهندسة</h3>
-            <p>الهندسة الكهربائية والإلكترونية والأنظمة التقنية.</p>
-          </div>
 
-          <div class="interest-card">
+          <article class="interest-card">
+            <span class="card-number">01</span>
+            <div class="interest-icon">⌘</div>
+            <h3>الهندسة الكهربائية والإلكترونية</h3>
+            <p>
+              الأنظمة الكهربائية والإلكترونية والإشارات
+              والاتصالات والتطبيقات الهندسية.
+            </p>
+          </article>
+
+          <article class="interest-card">
+            <span class="card-number">02</span>
+            <div class="interest-icon">⚙</div>
             <h3>الأتمتة</h3>
-            <p>أتمتة المهام وسير العمل باستخدام الأدوات البرمجية.</p>
-          </div>
+            <p>
+              بناء سير عمل آلي وربط الأدوات والخدمات
+              لتقليل المهام المتكررة.
+            </p>
+          </article>
 
-          <div class="interest-card">
+          <article class="interest-card">
+            <span class="card-number">03</span>
+            <div class="interest-icon">◎</div>
             <h3>إنترنت الأشياء</h3>
-            <p>ربط الأجهزة والأنظمة بالعالم الرقمي.</p>
-          </div>
+            <p>
+              استكشاف الأنظمة المدمجة وربط الأجهزة
+              والحساسات بالأنظمة الرقمية.
+            </p>
+          </article>
 
-          <div class="interest-card">
-            <h3>البرمجة</h3>
-            <p>تطوير المواقع والتطبيقات وتجربة أفكار برمجية جديدة.</p>
-          </div>
+          <article class="interest-card">
+            <span class="card-number">04</span>
+            <div class="interest-icon">&lt;/&gt;</div>
+            <h3>البرمجة وتطوير الويب</h3>
+            <p>
+              تطوير المواقع والتطبيقات وتجربة
+              الأفكار والحلول البرمجية.
+            </p>
+          </article>
 
-          <div class="interest-card">
+          <article class="interest-card">
+            <span class="card-number">05</span>
+            <div class="interest-icon">✳</div>
             <h3>الذكاء الاصطناعي</h3>
-            <p>استكشاف تطبيقات الذكاء الاصطناعي في الحلول التقنية.</p>
-          </div>
+            <p>
+              التعرف على تطبيقات الذكاء الاصطناعي
+              واستخدامها في الحلول التقنية.
+            </p>
+          </article>
 
-          <div class="interest-card">
+          <article class="interest-card">
+            <span class="card-number">06</span>
+            <div class="interest-icon">◇</div>
             <h3>التصميم والمونتاج</h3>
-            <p>التصميم البصري وتحرير الفيديو وصناعة المحتوى.</p>
-          </div>
+            <p>
+              التصميم الجرافيكي وتحرير الفيديو
+              وصناعة المحتوى المرئي.
+            </p>
+          </article>
+
         </div>
+
       </div>
     </section>
 
-    <section id="projects">
+
+    <!-- Projects -->
+    <section class="section" id="projects">
       <div class="container">
-        <h2 class="section-title">ما أعمل عليه</h2>
-        <p class="section-description">التعلم والتجربة وبناء مشاريع جديدة.</p>
-        <div class="project-box">
-          أعمل على تطوير مهاراتي في الهندسة والبرمجة والأتمتة،
-          وسأضيف هنا مشاريعي وتجربتي العملية تباعاً.
+
+        <div class="section-heading">
+          <span class="section-label">PROJECTS & EXPERIMENTS</span>
+          <h2>المشاريع والتجارب</h2>
+          <p>
+            مساحة لعرض ما أعمل عليه وما أتعلمه من خلال التجربة.
+          </p>
         </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-category">WEB DEVELOPMENT</span>
+              <span class="project-symbol">↗</span>
+            </div>
+
+            <h3>تطوير المواقع</h3>
+
+            <p>
+              تجربة بناء مواقع الويب وتطوير واجهات
+              المستخدم والحلول الرقمية.
+            </p>
+
+            <span class="project-status">مجال أعمل على تطويره</span>
+          </article>
+
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-category">AUTOMATION</span>
+              <span class="project-symbol">↗</span>
+            </div>
+
+            <h3>الأتمتة والذكاء الاصطناعي</h3>
+
+            <p>
+              استكشاف أدوات الأتمتة وربط الخدمات
+              وبناء تدفقات عمل ذكية.
+            </p>
+
+            <span class="project-status">مجال أعمل على تطويره</span>
+          </article>
+
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-category">ENGINEERING</span>
+              <span class="project-symbol">↗</span>
+            </div>
+
+            <h3>التجارب الهندسية</h3>
+
+            <p>
+              التعلم من خلال التجارب العملية
+              واستكشاف الإلكترونيات والأنظمة التقنية.
+            </p>
+
+            <span class="project-status">مجال أعمل على تطويره</span>
+          </article>
+
+        </div>
+
       </div>
     </section>
 
-    <section id="contact">
+
+    <!-- Contact -->
+    <section class="section section-contact" id="contact">
       <div class="container">
-        <div class="contact-box">
-          <h2 class="section-title">لنتواصل</h2>
-          <p>يمكنك الاطلاع على أعمالي ومتابعة مشاريعي البرمجية.</p>
-          <a href="https://github.com/m1-abdo" class="button" target="_blank" rel="noopener noreferrer">
-            حسابي على GitHub
+
+        <div class="contact-card">
+
+          <span class="section-label">GET IN TOUCH</span>
+
+          <h2>لنتواصل ونتبادل الأفكار</h2>
+
+          <p>
+            يسعدني التواصل مع المهتمين بالهندسة
+            والتكنولوجيا والبرمجة والمشاريع الإبداعية.
+          </p>
+
+          <a
+            href="https://github.com/m1-abdo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button button-primary"
+          >
+            GitHub Profile
+            <span>↗</span>
           </a>
+
         </div>
+
       </div>
     </section>
+
   </main>
 
-  <footer>
-    <div class="container">
-      © <span id="year">2026</span> عبدالرحمن. جميع الحقوق محفوظة.
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+
+      <a href="#home" class="logo">
+        عبدالرحمن<span>.</span>
+      </a>
+
+      <p>
+        Engineering · Technology · Creativity
+      </p>
+
+      <span class="copyright">
+        © 2026 Abdulrahman. All rights reserved.
+      </span>
+
     </div>
   </footer>
 
