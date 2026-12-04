@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://malakajj16.github.io/malak-site2/sitemap.xml

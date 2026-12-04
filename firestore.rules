@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// قواعد حماية قاعدة البيانات:
+// - أي زائر يقدر يقرا (يشوف الأعمال والأسعار)
+// - الكتابة والتعديل والحذف للإيميل المكتوب تحت بس (حساب لوحة التحكم)
+// لو حتدخلي للوحة التحكم بإيميل ثاني، بدّليه هنا، وتقدري تزيدي أكثر من إيميل مفصولين بفاصلة.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['mlakjynt370@gmail.com'];
+    }
+
+    match /items/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // الصور المرفوعة من لوحة التحكم (لما Cloudinary مش مربوط)
+    match /media/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
