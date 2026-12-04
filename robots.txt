@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://malakajj16.github.io/malak-site2/sitemap.xml
+Sitemap: https://m1-abdo.github.io/sitemap.xml

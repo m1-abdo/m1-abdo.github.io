@@ -1,4 +1,4 @@
-/* ملاك خيري — الموقع ولوحة التحكم
+/* عبدالرحمن — الموقع ولوحة التحكم
    يشتغل بدون أي build: ملف واحد، ويقرأ الإعدادات من config.js
    - وضع التجربة (بدون Firebase): البيانات في متصفحك فقط (IndexedDB)
    - الوضع الحقيقي: Firestore للبيانات + Firebase Auth للدخول + Cloudinary للصور والفيديو */
@@ -6,7 +6,7 @@
 'use strict';
 
 /* ---------------- إعدادات وأدوات ---------------- */
-const OVR_KEY = 'malakSiteConfig';
+const OVR_KEY = 'abdulrahmanSiteConfig';
 const FILE_CFG = window.SITE_CONFIG || {};
 const hasFb = c => !!(c && c.firebase && c.firebase.apiKey && c.firebase.projectId);
 let OVR = null;
@@ -27,7 +27,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const clone = o => JSON.parse(JSON.stringify(o));
 const icon = (n, c = 'i') => `<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const isHttps = u => typeof u === 'string' && /^https:\/\/\S+$/i.test(u.trim());
-/* ملف محلي في مجلد الموقع (مثل "wedding.jpg" أو "images/wedding.jpg") */
+/* ملف محلي في مجلد الموقع (مثل "project.jpg" أو "images/project.jpg") */
 const LOCAL_RE = /^(?![\/.])(?!.*\.\.)[^:\\<>"|?*]+\.(webp|jpe?g|png|gif|svg|avif|mp4|webm|mov|m4v)$/i;
 const isLocal = u => typeof u === 'string' && LOCAL_RE.test(u.trim());
 const isVideoFile = u => isLocal(u) && /\.(mp4|webm|mov|m4v)$/i.test(u);
@@ -74,41 +74,31 @@ function setImg(el, u, w) {
 
 /* ---------------- المحتوى المبدئي ---------------- */
 const DEFAULT_SETTINGS = {
-  name: 'ملاك خيري',
-  role: 'مصممة جرافيك وهوية بصرية',
-  heroTitle: 'دعوات وهويات وعروض تقديمية، بتصميم خاص لك',
-  heroText: 'اختار التصميم اللي يعجبك من المعرض وشوف سعره، وتواصل مباشرة على واتساب لتبدأ طلبك.',
-  about: 'مصممة جرافيك وهوية بصرية من الزاوية، ليبيا.\nنصمم دعوات الفيديو والدعوات المخصصة والعروض التقديمية والهويات البصرية، بلمسة هادية وتفاصيل مدروسة تخلي كل تصميم يشبه صاحبه.',
-  whatsapp: '218934376576',
-  waMessage: 'السلام عليكم، حاب نسأل على التصاميم',
-  phone: '+218 93 4376576',
-  facebook: 'https://www.facebook.com/share/196qrGo4mJ/',
+  name: 'عبدالرحمن',
+  role: 'طالب هندسة كهربائية وإلكترونية ومهتم بالتقنية',
+  heroTitle: 'أفكار تقنية، حلول عملية.',
+  heroText: 'أهتم بالهندسة والبرمجة والأتمتة وإنترنت الأشياء، وأشارك هنا مشاريعي وتجربتي في بناء حلول تقنية مفيدة.',
+  about: 'أنا عبدالرحمن، طالب هندسة كهربائية وإلكترونية من ليبيا. أهتم بالبرمجة وتطوير الويب والأتمتة وإنترنت الأشياء والأنظمة التقنية. أتعلم من خلال التجربة وبناء المشاريع، وأسعى إلى الجمع بين المعرفة الهندسية والبرمجيات لإيجاد حلول عملية.',
+  whatsapp: '',
+  waMessage: 'مرحباً عبدالرحمن، أود الاستفسار عن مشروع أو خدمة.',
+  phone: '',
+  github: 'https://github.com/m1-abdo',
+  facebook: '',
   instagram: '',
   tiktok: '',
-  email: 'mlakjynt370@gmail.com',
-  location: 'الزاوية، ليبيا',
+  email: '',
+  location: 'ليبيا',
   currency: 'د.ل'
 };
 const SEED_CATS = [
-  { id: 'video-invites', name: 'دعوات فيديو', icon: 'video', desc: 'فيديو دعوة متحرك بالأسماء والتاريخ والمكان، جاهز للإرسال على واتساب والسوشيال.', order: 1 },
-  { id: 'custom-invites', name: 'دعوات مخصصة', icon: 'envelope', desc: 'بطاقات دعوة رقمية أو للطباعة، مصممة خصيصاً لمناسبتك.', order: 2 },
-  { id: 'presentations', name: 'عروض تقديمية', icon: 'slides', desc: 'عروض للمشاريع والتخرج والشركات، مرتبة وواضحة وبهوية موحدة.', order: 3 },
-  { id: 'identity', name: 'هوية بصرية', icon: 'diamond', desc: 'شعار وألوان وخطوط، وتطبيقها على الكروت والتغليف والسوشيال.', order: 4 },
-  { id: 'social', name: 'سوشيال ميديا', icon: 'phone', desc: 'منشورات وستوريات وتجهيز صفحات بنفس هوية مشروعك.', order: 5 }
+  { id: 'web-development', name: 'تطوير مواقع الويب', icon: 'phone', desc: 'تصميم وتطوير مواقع وصفحات ويب واضحة ومتجاوبة، مع التركيز على سهولة الاستخدام.', order: 1 },
+  { id: 'automation', name: 'الأتمتة وربط الأنظمة', icon: 'star', desc: 'استكشاف أتمتة المهام وربط الأدوات والخدمات لبناء تدفقات عمل أكثر كفاءة.', order: 2 },
+  { id: 'iot', name: 'إنترنت الأشياء والأنظمة المدمجة', icon: 'diamond', desc: 'تجارب في الإلكترونيات والمتحكمات والحساسات وربط الأجهزة بالأنظمة الرقمية.', order: 3 },
+  { id: 'programming', name: 'البرمجة والحلول التقنية', icon: 'pen', desc: 'برمجة وتطوير أدوات رقمية وتجارب عملية لحل مشكلات محددة.', order: 4 },
+  { id: 'visual-content', name: 'التصميم والمحتوى المرئي', icon: 'camera', desc: 'اهتمام بالتصميم الجرافيكي وتحرير الفيديو وإنتاج المحتوى المرئي.', order: 5 }
 ];
-const W = n => `${n}.webp`;
-const SEED_ITEMS = [
-  { id: 'identity-malak', hint: 'اسم المشروع ونشاطه، الألوان أو الستايل اللي يعجبك، والتطبيقات اللي تحتاجها (كروت، تغليف، سوشيال).', title: 'هوية بصرية متكاملة', cat: 'identity', desc: 'هوية «ملاك خيري»: شعار بالخط العربي الحر، ألوان دافئة، وتطبيقات على الكروت والأكياس وورق التغليف.', feats: ['شعار رئيسي ونسخة مختصرة', 'لوحة ألوان وخطوط معتمدة', 'كرت شخصي وتطبيقات على التغليف', 'ملفات جاهزة للطباعة والسوشيال'], price: 350, from: true, images: [W('logo-caramel'), W('business-cards'), W('paper-bags'), W('wrapping-paper'), W('gift-box'), W('facebook-profile'), W('logo-white'), W('collage')], featured: true },
-  { id: 'video-wedding', hint: 'أسماء العرسان، تاريخ ومكان الحفل، رابط القاعة على الخريطة، والموسيقى اللي تحبوها.', title: 'دعوة زفاف فيديو', cat: 'video-invites', desc: 'فيديو دعوة أنيق بالأسماء والتاريخ والمكان، بنسخة طولية للستوري والواتساب.', feats: ['مدة من 30 إلى 60 ثانية', 'موسيقى من اختيارك', 'رابط موقع القاعة على الخريطة', 'تعديلين مجاناً'], price: 80, from: true, featured: true },
-  { id: 'invite-card', hint: 'نوع المناسبة، الأسماء، التاريخ والوقت والمكان، ورقمية ولا للطباعة.', title: 'بطاقة دعوة مخصصة', cat: 'custom-invites', desc: 'بطاقة دعوة بتصميم خاص لمناسبتك: زفاف، خطوبة، عقيقة أو تخرج.', feats: ['نسخة رقمية للواتساب', 'نسخة للطباعة عند الطلب', 'خطوط وزخارف تناسب المناسبة'], price: 35, from: true },
-  { id: 'presentation', hint: 'موضوع العرض، عدد الشرائح تقريباً، الألوان أو الهوية، وموعد التسليم.', title: 'عرض تقديمي احترافي', cat: 'presentations', desc: 'تصميم عرض لمشروع تخرج أو شركة: قالب موحد، رسوم واضحة، وترتيب يخدم الفكرة.', feats: ['قالب موحد بهويتك', 'أيقونات ورسوم بيانية', 'ملف PowerPoint وPDF'], price: 10, note: 'للشريحة' },
-  { id: 'logo-calligraphy', hint: 'الاسم اللي يتكتب بالخط، نشاط المشروع، والألوان المفضلة.', title: 'شعار بالخط العربي', cat: 'identity', desc: 'شعار بالخط العربي الحر، مرسوم بعناية ومحوّل لملف نظيف يكبر بدون ما تخرب جودته.', feats: ['3 مقترحات أولية', 'تعديلات لين الاعتماد', 'ملفات PNG وSVG وPDF'], price: 150, from: true, images: [W('logo-white'), W('logo-caramel')] },
-  { id: 'business-card', hint: 'الاسم والمسمى، أرقام التواصل والإيميل والحسابات، وهل عندك شعار جاهز.', title: 'كرت شخصي', cat: 'identity', desc: 'كرت شخصي بوجهين متناسق مع الهوية، مع رمز QR لبياناتك.', feats: ['تصميم وجهين', 'رمز QR', 'ملف جاهز للمطبعة'], price: 60, images: [W('business-cards')] },
-  { id: 'packaging', hint: 'نوع التغليف (أكياس، ورق، علب)، المقاسات، والكمية المتوقعة.', title: 'تغليف وأكياس بالهوية', cat: 'identity', desc: 'ورق تغليف وأكياس وعلب تحمل شعارك، تخلي كل طلب يوصل بشكل مميز.', feats: ['نقشة متكررة من الشعار', 'مقاسات حسب المطبعة', 'بروفة رقمية قبل الطباعة'], price: null, images: [W('paper-bags'), W('wrapping-paper'), W('gift-box')] },
-  { id: 'video-graduation', hint: 'اسم الخريج وتخصصه، الجامعة، وتاريخ ومكان الحفل.', title: 'دعوة تخرج فيديو', cat: 'video-invites', desc: 'فيديو قصير لحفل التخرج بالاسم والتخصص والموعد.', feats: ['مدة حتى 30 ثانية', 'صورة الخريج اختيارية', 'نسخة مربعة وطولية'], price: 60 },
-  { id: 'social-page', hint: 'اسم الصفحة ونشاطها، الألوان، وعدد قوالب المنشورات اللي تحتاجها.', title: 'تجهيز صفحة فيسبوك', cat: 'social', desc: 'صورة غلاف وبروفايل وقوالب منشورات بنفس الهوية.', feats: ['غلاف وبروفايل', '5 قوالب منشورات', 'أغلفة للهايلايت'], price: 120, from: true, images: [W('facebook-profile')] }
-].map((x, i) => ({ ...x, order: i + 1, visible: true, sample: true }));
-const DEFAULT_HINT = 'مثلاً: الأسماء، التاريخ والمكان، الألوان اللي تحبها، وأي تفاصيل ثانية.';
+const SEED_ITEMS = [];
+const DEFAULT_HINT = 'اكتب الهدف من المشروع، التفاصيل المهمة، والنتيجة التي تتوقعها.';
 const seedState = () => ({ settings: { ...DEFAULT_SETTINGS }, categories: clone(SEED_CATS), items: clone(SEED_ITEMS) });
 /* المحتوى الأساسي: من ملف content.js، ولو مش موجود من المحتوى المبدئي اللي فوق */
 const FILE_CONTENT = (window.SITE_CONTENT && typeof window.SITE_CONTENT === 'object') ? window.SITE_CONTENT : null;
@@ -155,7 +145,7 @@ const IDB = {
   async open() {
     if (this.db) return this.db;
     this.db = await new Promise((res, rej) => {
-      const r = indexedDB.open('malak-site', 1);
+      const r = indexedDB.open('abdulrahman-site', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('kv');
       r.onsuccess = () => res(r.result);
       r.onerror = () => rej(r.error);
@@ -370,12 +360,12 @@ const pageBase = () => location.href.split('#')[0];
 const itemUrl = id => pageBase() + '#w-' + id;
 const fmtDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d.slice(8)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : d;
 function orderMessage(it, f) {
-  const l = ['السلام عليكم، حاب نطلب تصميم:', `• التصميم: ${it.title}`, `• الخدمة: ${catName(it.cat)}`];
+  const l = ['السلام عليكم، أود الاستفسار عن المشروع التالي:', `• المشروع: ${it.title}`, `• الخدمة: ${catName(it.cat)}`];
   if (it.price != null) l.push(`• السعر المعروض: ${priceText(it)}`);
   if (f.name) l.push(`• الاسم: ${f.name}`);
   if (f.date) l.push(`• التاريخ: ${fmtDate(f.date)}`);
   if (f.notes) l.push('', 'الملاحظات:', f.notes);
-  if (/^https:/.test(location.href)) l.push('', `رابط التصميم: ${itemUrl(it.id)}`);
+  if (/^https:/.test(location.href)) l.push('', `رابط المشروع: ${itemUrl(it.id)}`);
   return l.join('\n');
 }
 const prettyUrl = u => u.replace(/^https:\/\/(www\.)?/i, '').replace(/\/+$/, '');
@@ -400,8 +390,8 @@ function renderSettings() {
   $$('[data-s]').forEach(el => { const v = s[el.dataset.s]; if (typeof v === 'string' && v.trim()) el.textContent = v; });
   const wa = waHref(s.waMessage);
   $$('[data-wa]').forEach(a => { a.hidden = !wa; if (wa) a.href = wa; });
-  $$('[data-fb]').forEach(a => { const ok = isHttps(s.facebook); a.hidden = !ok; if (ok) a.href = s.facebook; });
-  if (!$('#site').hidden) document.title = `${s.name} · تصاميم`;
+  $$('[data-github]').forEach(a => { const ok = isHttps(s.github); a.hidden = !ok; if (ok) a.href = s.github; });
+  if (!$('#site').hidden) document.title = `${s.name} | الهندسة والتقنية`;
 }
 
 function renderHero() {
@@ -465,7 +455,7 @@ function renderGrid() {
   $('#grid').innerHTML = list.map(cardHTML).join('');
   hydrateMedia($('#grid'));
   $('#empty').hidden = list.length > 0;
-  $('#emptyTxt').textContent = q ? 'ما لقيتش تصميم بهالاسم، جرّب كلمة ثانية.' : !DB.items.length ? 'الأعمال جاية قريباً.' : 'ما فيش أعمال في هذي الخدمة حالياً.';
+  $('#emptyTxt').textContent = q ? 'ما لقيتش مشروع بهالاسم، جرّب كلمة ثانية.' : !DB.items.length ? 'الأعمال جاية قريباً.' : 'ما فيش أعمال في هذي الخدمة حالياً.';
   $('#sampleNote').hidden = !list.some(i => i.sample);
 }
 
@@ -473,6 +463,7 @@ function renderContact() {
   const s = DB.settings, rows = [], soc = [];
   const wa = waHref(s.waMessage);
   if (wa) { rows.push({ ic: 'whatsapp', l: 'واتساب', v: s.phone || '+' + waNumber(), href: wa, ltr: true }); soc.push(['whatsapp', wa, 'واتساب']); }
+  if (isHttps(s.github)) { rows.push({ ic: 'ext', l: 'GitHub', v: prettyUrl(s.github), href: s.github, ltr: true }); soc.push(['ext', s.github, 'GitHub']); }
   if (isHttps(s.facebook)) { rows.push({ ic: 'facebook', l: 'فيسبوك', v: 'صفحتي على فيسبوك', href: s.facebook }); soc.push(['facebook', s.facebook, 'فيسبوك']); }
   if (isHttps(s.instagram)) { rows.push({ ic: 'instagram', l: 'إنستغرام', v: prettyUrl(s.instagram), href: s.instagram, ltr: true }); soc.push(['instagram', s.instagram, 'إنستغرام']); }
   if (isHttps(s.tiktok)) { rows.push({ ic: 'tiktok', l: 'تيك توك', v: prettyUrl(s.tiktok), href: s.tiktok, ltr: true }); soc.push(['tiktok', s.tiktok, 'تيك توك']); }
@@ -674,8 +665,6 @@ function renderBanners() {
   }
   if (LIVE && !DB.items.length && !DB.categories.length) b.push(`<div class="banner warn"><p>قاعدة البيانات فاضية. تقدري تبدأي بالمحتوى المبدئي (الخدمات وأمثلة الأعمال) وتعدّليه بعدين.</p><button class="btn btn-main sm" type="button" data-bn="import">استيراد المحتوى المبدئي</button></div>`);
   if (LIVE && !HAS_CLD) b.push('<div class="banner"><p>الصور اللي ترفعيها تنحفظ في قاعدة البيانات نفسها. والفيديوهات حطيها بروابط يوتيوب أو درايف أو تيك توك.</p></div>');
-  const fb = (s.facebook || '').replace(/\/+$/, '');
-  if (!isHttps(s.facebook) || fb === GENERIC_FB.replace(/\/+$/, '')) b.push(`<div class="banner warn"><p>${isHttps(s.facebook) ? 'زر فيسبوك يفتح الصفحة الرئيسية لفيسبوك، لأن رابط صفحتك لسه ما تحطش.' : 'رابط فيسبوك فاضي، فزر فيسبوك مخفي من الموقع.'}</p><button class="btn btn-soft sm" type="button" data-bn="settings">حطي الرابط</button></div>`);
   if (DB.items.some(i => i.sample)) b.push('<div class="banner"><p>فيه أعمال معلّمة «مثال» بأسعار تجريبية. أول ما تعدّلي أي عمل وتحفظيه، تنشال منه العلامة.</p></div>');
   $('#admBanners').innerHTML = b.join('');
 }
@@ -705,7 +694,7 @@ function renderAdmItems() {
         <button class="ib danger" type="button" data-a="del" aria-label="حذف" title="حذف">${icon('trash')}</button>
       </div>
     </div>`;
-  }).join('') : `<div class="empty"><svg viewBox="0 0 796 1197" aria-hidden="true"><use href="#logo-mark"/></svg><p>${DB.items.length ? 'ما فيش نتائج.' : 'ما فيش أعمال لسه. اضغطي «إضافة عمل جديد».'}</p></div>`;
+  }).join('') : `<div class="empty"><svg viewBox="0 0 796 1197" aria-hidden="true"><use href="#logo-mark"/></svg><p>${DB.items.length ? 'ما فيش نتائج.' : 'ما فيش أعمال لسه. اضغطي «إضافة مشروع جديد».'}</p></div>`;
   hydrateMedia($('#admItems'), true);
 }
 
@@ -798,7 +787,7 @@ async function saveEditor(e) {
   e.preventDefault();
   if (uploading) { toast('استني لين يكمل الرفع'); return; }
   const title = $('#eTitle').value.trim();
-  if (!title) { toast('اكتبي اسم العمل', true); $('#eTitle').focus(); return; }
+  if (!title) { toast('أدخل اسم المشروع', true); $('#eTitle').focus(); return; }
   const vm = getVMode();
   let video = '';
   if (vm === 'link') {
@@ -880,9 +869,9 @@ async function saveSettings(e) {
   if (/^0\d{9}$/.test(wa)) wa = '218' + wa.slice(1);
   if (wa && wa.length < 9) { toast('رقم الواتساب ناقص. اكتبيه بالمفتاح الدولي مثل 218934376576', true); f.elements.whatsapp.focus(); return; }
   s.whatsapp = wa;
-  for (const k of ['facebook', 'instagram', 'tiktok']) {
+  for (const k of ['github', 'facebook', 'instagram', 'tiktok']) {
     if (s[k] && !isHttps(s[k])) {
-      if (/^(www\.)?(facebook|fb|instagram|tiktok)\.com\//i.test(s[k])) s[k] = 'https://' + s[k];
+      if (/^(www\.)?(github|facebook|fb|instagram|tiktok)\.com\//i.test(s[k])) s[k] = 'https://' + s[k];
       else { toast('الروابط لازم تبدأ بـ https://', true); f.elements[k].focus(); return; }
     }
   }
@@ -893,7 +882,7 @@ async function saveSettings(e) {
 }
 
 /* ---------------- ملف content.js ---------------- */
-const SETTING_NOTES = { name: 'الاسم اللي يظهر في الموقع', role: 'الوصف المهني تحت الاسم', heroTitle: 'العنوان الكبير في أول الصفحة', heroText: 'النص تحت العنوان', about: 'نبذة «عن»، و\\n = سطر جديد', whatsapp: 'رقم واتساب بالمفتاح الدولي من غير + ولا مسافات', waMessage: 'رسالة زر التواصل العام', phone: 'الرقم كما يظهر للزوار', facebook: 'رابط صفحة فيسبوك', instagram: 'رابط إنستغرام (اختياري)', tiktok: 'رابط تيك توك (اختياري)', email: 'البريد الإلكتروني', location: 'المدينة', currency: 'العملة' };
+const SETTING_NOTES = { github: 'رابط حساب GitHub', name: 'الاسم اللي يظهر في الموقع', role: 'الوصف المهني تحت الاسم', heroTitle: 'العنوان الكبير في أول الصفحة', heroText: 'النص تحت العنوان', about: 'نبذة «عن»، و\\n = سطر جديد', whatsapp: 'رقم واتساب بالمفتاح الدولي من غير + ولا مسافات', waMessage: 'رسالة زر التواصل العام', phone: 'الرقم كما يظهر للزوار', facebook: 'رابط صفحة فيسبوك', instagram: 'رابط إنستغرام (اختياري)', tiktok: 'رابط تيك توك (اختياري)', email: 'البريد الإلكتروني', location: 'المدينة', currency: 'العملة' };
 function contentFileText(st) {
   const J = v => JSON.stringify(v);
   const s0 = normSettings(st.settings), keys = Object.keys(DEFAULT_SETTINGS);
@@ -921,7 +910,7 @@ function contentFileText(st) {
     featured  true = يظهر أكبر في المعرض وصوره في الواجهة
     sample    true = تظهر عليه علامة «مثال»، خليها false في أعمالك الحقيقية
 
-  الصور والفيديوهات: حطي الملف في نفس مجلد الموقع (جنب index.html) واكتبي اسمه بالضبط،
+  صور ووسائط المشاريع: حطي الملف في نفس مجلد الموقع (جنب index.html) واكتبي اسمه بالضبط،
   أو حطي رابط كامل يبدأ بـ https. الفيديوهات الكبيرة الأفضل ترفعيها على يوتيوب وتحطي رابطها.
   ترتيب الأعمال والخدمات هنا هو نفس ترتيبها في الموقع.
   انتبهي: كل نص بين علامتي تنصيص "..."، وبين كل حقل والثاني فاصلة.
@@ -932,7 +921,7 @@ window.SITE_CONTENT = {
   keys.forEach((k, i) => L.push(`    ${k}: ${J(s0[k])}${i < keys.length - 1 ? ',' : ''}   // ${SETTING_NOTES[k] || ''}`));
   L.push('  },', '', '  // ───── الخدمات ─────', '  // icon واحدة من: ' + CAT_ICONS.join(', '), '  categories: [');
   cats.forEach((c, i) => L.push(`    { id: ${J(c.id)}, name: ${J(c.name)}, icon: ${J(c.icon)}, desc: ${J(c.desc)} }${i < cats.length - 1 ? ',' : ''}`));
-  L.push('  ],', '', '  // ───── الأعمال والمنتجات ─────', '  items: [');
+  L.push('  ],', '', '  // ───── المشاريع والأعمال ─────', '  items: [');
   its.forEach((it, i) => {
     const f = [['id', it.id], ['title', it.title], ['cat', it.cat], ['desc', it.desc], ['feats', it.feats], ['price', it.price], ['from', it.from], ['old', it.old], ['note', it.note], ['hint', it.hint], ['images', it.images.filter(u => !/^data:/.test(u))], ['video', /^data:/.test(it.video) ? '' : it.video], ['visible', it.visible], ['featured', it.featured], ['sample', it.sample]];
     L.push('    {');
@@ -1019,12 +1008,12 @@ async function testSetup(e) {
   else {
     try {
       const c = document.createElement('canvas'); c.width = c.height = 8;
-      const g = c.getContext('2d'); g.fillStyle = '#9E704C'; g.fillRect(0, 0, 8, 8);
+      const g = c.getContext('2d'); g.fillStyle = '#375B4F'; g.fillRect(0, 0, 8, 8);
       const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-      const fd = new FormData(); fd.append('file', blob, 'test.png'); fd.append('upload_preset', preset); fd.append('folder', 'malak-site/test');
+      const fd = new FormData(); fd.append('file', blob, 'test.png'); fd.append('upload_preset', preset); fd.append('folder', 'abdulrahman-site/test');
       const r = await withTimeout(fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloud)}/image/upload`, { method: 'POST', body: fd }), 20000);
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.secure_url) out.push(check('ok', 'check', `Cloudinary شغال، ورفع صورة تجربة صغيرة في مجلد <code>malak-site/test</code> (تقدري تحذفيها).`));
+      if (r.ok && j.secure_url) out.push(check('ok', 'check', `Cloudinary شغال، ورفع صورة تجربة صغيرة في مجلد <code>abdulrahman-site/test</code> (تقدري تحذفيها).`));
       else {
         const m = (j.error && j.error.message) || '';
         if (/unsigned/i.test(m)) out.push(check('bad', 'close', 'الـ Upload preset لازم يكون نوعه Unsigned. عدّليه من Cloudinary ← Settings ← Upload.'));
@@ -1035,7 +1024,7 @@ async function testSetup(e) {
     } catch (err) { out.push(check('bad', 'close', 'ما قدرتش نوصل لـ Cloudinary، تأكدي من الإنترنت.')); }
   }
   list.innerHTML = out.join('');
-  setupCfg = { firebase: fb, cloudinary: { cloudName: cloud, uploadPreset: preset, folder: 'malak-site' } };
+  setupCfg = { firebase: fb, cloudinary: { cloudName: cloud, uploadPreset: preset, folder: 'abdulrahman-site' } };
   $('#sCode').value = configFileText(setupCfg);
   $('#sOut').hidden = false;
   btn.disabled = false;
@@ -1127,7 +1116,7 @@ function bind() {
   $('#itShare').addEventListener('click', async () => {
     if (!openId) return;
     const url = itemUrl(openId);
-    try { await navigator.clipboard.writeText(url); toast('تم نسخ رابط التصميم'); }
+    try { await navigator.clipboard.writeText(url); toast('تم نسخ رابط المشروع'); }
     catch (e) { toast(url); }
   });
 
@@ -1176,7 +1165,7 @@ function bind() {
   $('#admBanners').addEventListener('click', async e => {
     const b = e.target.closest('[data-bn]');
     if (!b) return;
-    if (b.dataset.bn === 'settings') { setTab('settings'); $('#setForm').elements.facebook.focus(); }
+    if (b.dataset.bn === 'settings') { setTab('settings'); $('#setForm').elements.github.focus(); }
     if (b.dataset.bn === 'setup') { setTab('setup'); $('#sFb').focus(); }
     if (b.dataset.bn === 'download') downloadText('content.js', contentFileText(store.snapshot ? store.snapshot() : DB), 'نزل content.js، حطيه مكان القديم في مجلد الموقع');
     if (b.dataset.bn === 'reset') {
